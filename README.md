@@ -1,94 +1,65 @@
-# 🚗 Car Sold API Stub
+# Car Sold API
 
-A lightweight API stub for simulating vehicle sale data. Useful for development, integration testing, or mocking external services in automotive platforms.
+A Laravel REST API for vehicle sales data, with token authentication, a Postman collection, and automated tests. Useful for development, integration testing, or mocking an automotive sales backend.
 
-## 📦 Project Overview
+## Features
 
-This stub mimics the behavior of a real-world car sales API by serving static or pseudo-random data related to vehicle sales. It is ideal for frontend teams or other services that need to interact with a backend before the actual API is available.
+- Token-based authentication with Laravel Sanctum
+- Full CRUD for vehicle sales records (`apiResource`)
+- Postman collection included for quick manual testing
+- Automated test suite
 
-## 🛠 Features
+## Tech Stack
 
-- Simple RESTful endpoints for car sales data
-- Configurable static or dynamic responses
-- Lightweight and fast to spin up
-- Great for mocking during testing or prototyping
+- PHP, Laravel
+- Laravel Sanctum (API authentication)
+- MySQL/SQLite (configurable)
 
-## 🚀 Getting Started
+## API Overview
 
-### Prerequisites
+| Method | Endpoint | Description | Auth |
+| --- | --- | --- | --- |
+| POST | `/api/login` | Log in and receive an API token | No |
+| GET | `/api/sales` | List sales | Yes |
+| POST | `/api/sales` | Create a sale | Yes |
+| GET | `/api/sales/{id}` | Get a single sale | Yes |
+| PUT/PATCH | `/api/sales/{id}` | Update a sale | Yes |
+| DELETE | `/api/sales/{id}` | Delete a sale | Yes |
 
-- [Node.js](https://nodejs.org/) or [Python 3](https://www.python.org/) (depending on the implementation)
-- [Docker](https://www.docker.com/) (optional)
-
-### Installation
-
-Clone the repo:
-
-```bash
-git clone https://github.com/your-username/car-sold-api-stub.git
-cd car-sold-api-stub
-```
-
-Install dependencies (if required):
+## Getting Started
 
 ```bash
-npm install       # For Node.js
-# or
-pip install -r requirements.txt  # For Python
+git clone https://github.com/OGO-OLUWA897/Car-Sold-API-Stub.git
+cd Car-Sold-API-Stub
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+php artisan serve
 ```
 
-### Running the Stub
+Then import `postman_collection.json` into Postman to explore the endpoints.
+
+## Running Tests
 
 ```bash
-npm start         # For Node.js
-# or
-python app.py     # For Python
+php artisan test
 ```
 
-You can also run it with Docker:
+## Project Structure
 
-```bash
-docker build -t car-sold-api-stub .
-docker run -p 3000:3000 car-sold-api-stub
+```text
+Car-Sold-API-Stub/
+├── app/
+│   ├── Http/           # Controllers and middleware
+│   └── Models/         # Eloquent models
+├── database/           # Migrations and seeders
+├── routes/
+│   └── api.php         # API routes
+├── tests/              # Automated tests
+└── postman_collection.json
 ```
 
-## 📘 API Endpoints
+## Author
 
-| Method | Endpoint             | Description                  |
-|--------|----------------------|------------------------------|
-| GET    | `/cars`              | List all sold cars           |
-| GET    | `/cars/:id`          | Get details of a specific car |
-| POST   | `/cars`              | Simulate selling a car       |
-| DELETE | `/cars/:id`          | Remove a sold car (mock)     |
-
-> Responses are returned in JSON format. Static or dynamic mode can be configured via environment variables or settings file.
-
-## ⚙️ Configuration
-
-Customize the behavior of the stub by modifying the config file or setting environment variables:
-
-```env
-RESPONSE_MODE=static   # or 'dynamic'
-PORT=3000
-```
-
-## 📂 Folder Structure
-
-```
-car-sold-api-stub/
-├── data/               # Sample car sale data
-├── routes/             # API route handlers
-├── config/             # Configuration files
-└── app.js / app.py     # Main entry point
-```
-
-## ✅ Use Cases
-
-- Frontend development without backend dependency
-- Mock server for integration tests
-- API contract validation
-- Educational/demonstration purposes
-
-
-
-
+**Kolipe Ogo-Oluwa Emmanuel** — [GitHub](https://github.com/OGO-OLUWA897)
